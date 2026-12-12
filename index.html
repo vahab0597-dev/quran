@@ -183,6 +183,31 @@ html[lang="ur"] .dday h3{font-family:"Noto Nastaliq Urdu",serif;font-weight:600;
 .colh{display:grid;grid-template-columns:1fr 1fr;direction:ltr;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;padding:0 12px 6px}
 .colh div:last-child{text-align:right}
 .solo .colh{display:none}
+.aplay-b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;background:var(--pri-soft);color:var(--pri)}
+.aplay-b svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.ayc.playing{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-soft)}
+.ayc.playing .top{background:var(--pri-soft)}
+.ayc.playing .aplay-b{background:var(--pri);color:#fff}
+.rlisten{margin:12px auto 0;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;background:var(--pri);color:#fff;font-size:13.5px;font-weight:600}
+.rlisten svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.aplayer{position:fixed;left:0;right:0;bottom:calc(76px + var(--bot));z-index:30;padding:0 10px;transform:translateY(160%);transition:transform .25s;pointer-events:none}
+body.reading.aplay .aplayer{transform:none;pointer-events:auto}
+body.aplay #s-reader{padding-bottom:84px}
+body.reading.aplay .toast{bottom:calc(160px + var(--bot))}
+.aplayer .in{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.aplayer button{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.aplayer button svg{width:18px;height:18px}
+.aplayer .big{width:44px;height:44px;border-radius:22px;background:var(--pri);color:#fff}
+.aplayer .big svg{fill:currentColor;stroke:none}
+.aplayer .rep.on{background:var(--pri-soft);color:var(--pri)}
+.ainfo{flex:1;min-width:0;line-height:1.25;cursor:pointer}
+.ainfo b{display:block;font-size:14px}
+.ainfo small{display:block;font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aplayer.wait .big{animation:apulse 1s infinite}
+@keyframes apulse{50%{opacity:.55}}
+.qlist button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid var(--line);font-size:14.5px;text-align:start}
+.qlist button:last-child{border-bottom:0}
+.qlist button.on{color:var(--pri);font-weight:700}
 .endnote{text-align:center;padding:10px 0 4px;color:var(--soft);font-size:12.5px}
 .endnote .ain{font-family:"Amiri Quran",serif;color:var(--gold);font-size:26px;display:block}
 .rbar{position:fixed;left:0;right:0;bottom:0;z-index:31;padding:10px 12px calc(10px + var(--bot));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
@@ -354,6 +379,14 @@ html[lang="ur"] .tb-q .k{text-transform:none;letter-spacing:0;font-size:12px}
   <button data-tab="tabligh"><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V11l7-5 7 5v10"/><path d="M12 6V3"/><path d="M10 21v-5h4v5"/><path d="M3 11l9-7 9 7"/></svg></span><span data-t="navTabligh"></span></button>
 </div></nav>
 
+<div class="aplayer" id="aplayer"><div class="in">
+  <button id="apPrev" aria-label="Previous ayat"><svg class="i" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16z"/><path d="M5 19V5"/></svg></button>
+  <button id="apPlay" class="big" aria-label="Play/Pause"></button>
+  <button id="apNext" aria-label="Next ayat"><svg class="i" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
+  <div class="ainfo" id="apInfo"></div>
+  <button id="apRep" class="rep" aria-label="Repeat"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+  <button id="apX" aria-label="Stop"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div></div>
 <div class="rbar" id="rbar">
   <div class="in">
     <button class="nav" id="rPrev" aria-label="Previous"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -389,7 +422,7 @@ const ICON={
 
 /* ================= i18n ================= */
 const T={
-ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Progress",navTabligh:"Ilm-e-Deen",loading:"Load ho raha hai…",tSunnat:"Sunnatein",tProg:"Progress",tbTitle:"Ilm-e-Deen",tbIntro:"Muzakare (chhe sifaat, gasht, maghrib ki baat, jamaat ke usool) tafseeli bayan ke saath, Ambiya ke waqiyat, Seerat-un-Nabi ﷺ, Sahaba ke waqiyat, deen ke faraiz, wuzu aur sunnatein.",readTime:"Padhne ka waqt",bayanTab:"Tafseeli Bayan",khulasaTab:"Khulasa",bayanTag:"Tafseeli bayan + khulasa",bayanNote:"Yeh bayan padh kar sunane aur seekhne ke liye likha gaya hai. Ahadees aur waqiyat ke hawale saath diye gaye hain; bayan karne se pehle kisi aalim ya zimmedar saathi se tasdeeq kar lein.",chapters:"chapter",prevCh:"Pichhla chapter",nextCh:"Agla chapter",quranL:"Quran",hadeesL:"Hadees",seeProg:"Progress dekhein",tbNote:"Yeh mawaad aam taur par jamaat mein hone wale muzakaron ke mutabiq likha gaya hai. Ahadees mashhoor kitabon ke hawale se apne alfaaz mein di gayi hain — kisi aalim ya halqe ke zimmedar se tasdeeq kar lein.",
+ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Progress",navTabligh:"Ilm-e-Deen",listen:"Ruku suno",qari:"Qari",audTarj:"Tarjuma ki aawaz",audErr:"Audio nahi chal saka — internet check karein",rukuHeard:"Ruku mukammal hua",audNote:"Tilawat internet se chalti hai (cdn.islamic.network / everyayah.com). Urdu tarjuma ki aawaz Shamshad Ali Khan ki hai — yeh screen par likhe tarjume (Jalandhry/Maududi) se lafz-ba-lafz alag ho sakti hai.",repeatOn:"Ek ayat baar baar",repeatOff:"Repeat band",loading:"Load ho raha hai…",tSunnat:"Sunnatein",tProg:"Progress",tbTitle:"Ilm-e-Deen",tbIntro:"Muzakare (chhe sifaat, gasht, maghrib ki baat, jamaat ke usool) tafseeli bayan ke saath, Ambiya ke waqiyat, Seerat-un-Nabi ﷺ, Sahaba ke waqiyat, deen ke faraiz, wuzu aur sunnatein.",readTime:"Padhne ka waqt",bayanTab:"Tafseeli Bayan",khulasaTab:"Khulasa",bayanTag:"Tafseeli bayan + khulasa",bayanNote:"Yeh bayan padh kar sunane aur seekhne ke liye likha gaya hai. Ahadees aur waqiyat ke hawale saath diye gaye hain; bayan karne se pehle kisi aalim ya zimmedar saathi se tasdeeq kar lein.",chapters:"chapter",prevCh:"Pichhla chapter",nextCh:"Agla chapter",quranL:"Quran",hadeesL:"Hadees",seeProg:"Progress dekhein",tbNote:"Yeh mawaad aam taur par jamaat mein hone wale muzakaron ke mutabiq likha gaya hai. Ahadees mashhoor kitabon ke hawale se apne alfaaz mein di gayi hain — kisi aalim ya halqe ke zimmedar se tasdeeq kar lein.",
  greetM:"Assalamu Alaikum",appName:"Noor-e-Quran",cont:"Padhna jaari rakhein",startRead:"Padhna shuru karein",quick:"Jaldi pahunchein",
  tSurah:"Surah",tPara:"Para",tNamaz:"Namaz",tDua:"Duaein",duaDay:"Aaj ki dua",more:"Sab dekhein",setLoc:"Namaz ka time dekhne ke liye shehar chunein",
  ayat:"Ayat",tarjuma:"Tarjuma",off:"Band",para:"Para",ruku:"Ruku",of:"mein se",surah:"Surah",makki:"Makki",madani:"Madani",ayatCount:"ayat",
@@ -415,7 +448,7 @@ ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Pr
  hijriM:["Muharram","Safar","Rabi-ul-Awwal","Rabi-us-Sani","Jamadi-ul-Awwal","Jamadi-us-Sani","Rajab","Shaban","Ramzan","Shawwal","Zil-Qadah","Zil-Hijjah"],
  methods:{Karachi:"Karachi (Hind/Pak)",MuslimWorldLeague:"Muslim World League",UmmAlQura:"Umm al-Qura (Makkah)",Dubai:"Dubai",Qatar:"Qatar",Kuwait:"Kuwait",NorthAmerica:"ISNA",Egyptian:"Egypt"}
 },
-ur:{navHome:"ہوم",navQuran:"قرآن",navNamaz:"نماز",navDua:"دعائیں",navProg:"پیش رفت",navTabligh:"علمِ دین",loading:"لوڈ ہو رہا ہے…",tSunnat:"سنتیں",tProg:"پیش رفت",tbTitle:"علمِ دین",tbIntro:"مذاکرے (چھ صفات، گشت، مغرب کی بات، جماعت کے اصول) تفصیلی بیان کے ساتھ، انبیاء کے واقعات، سیرت النبی ﷺ، صحابہ کے واقعات، دین کے فرائض، وضو اور سنتیں۔",readTime:"پڑھنے کا وقت",bayanTab:"تفصیلی بیان",khulasaTab:"خلاصہ",bayanTag:"تفصیلی بیان + خلاصہ",bayanNote:"یہ بیان پڑھ کر سنانے اور سیکھنے کے لیے لکھا گیا ہے۔ احادیث اور واقعات کے حوالے ساتھ دیے گئے ہیں؛ بیان کرنے سے پہلے کسی عالم یا ذمہ دار ساتھی سے تصدیق کر لیں۔",chapters:"چیپٹر",prevCh:"پچھلا چیپٹر",nextCh:"اگلا چیپٹر",quranL:"قرآن",hadeesL:"حدیث",seeProg:"پیش رفت دیکھیں",tbNote:"یہ مواد عام طور پر جماعت میں ہونے والے مذاکروں کے مطابق لکھا گیا ہے۔ احادیث مشہور کتابوں کے حوالے سے اپنے الفاظ میں دی گئی ہیں — کسی عالم یا حلقے کے ذمہ دار سے تصدیق کر لیں۔",
+ur:{navHome:"ہوم",navQuran:"قرآن",navNamaz:"نماز",navDua:"دعائیں",navProg:"پیش رفت",navTabligh:"علمِ دین",listen:"رکوع سنیں",qari:"قاری",audTarj:"ترجمے کی آواز",audErr:"آڈیو نہیں چل سکا — انٹرنیٹ چیک کریں",rukuHeard:"رکوع مکمل ہوا",audNote:"تلاوت انٹرنیٹ سے چلتی ہے (cdn.islamic.network / everyayah.com)۔ اردو ترجمے کی آواز شمشاد علی خان کی ہے — یہ اسکرین پر لکھے ترجمے (جالندھری/مودودی) سے لفظ بہ لفظ الگ ہو سکتی ہے۔",repeatOn:"ایک آیت بار بار",repeatOff:"ریپیٹ بند",loading:"لوڈ ہو رہا ہے…",tSunnat:"سنتیں",tProg:"پیش رفت",tbTitle:"علمِ دین",tbIntro:"مذاکرے (چھ صفات، گشت، مغرب کی بات، جماعت کے اصول) تفصیلی بیان کے ساتھ، انبیاء کے واقعات، سیرت النبی ﷺ، صحابہ کے واقعات، دین کے فرائض، وضو اور سنتیں۔",readTime:"پڑھنے کا وقت",bayanTab:"تفصیلی بیان",khulasaTab:"خلاصہ",bayanTag:"تفصیلی بیان + خلاصہ",bayanNote:"یہ بیان پڑھ کر سنانے اور سیکھنے کے لیے لکھا گیا ہے۔ احادیث اور واقعات کے حوالے ساتھ دیے گئے ہیں؛ بیان کرنے سے پہلے کسی عالم یا ذمہ دار ساتھی سے تصدیق کر لیں۔",chapters:"چیپٹر",prevCh:"پچھلا چیپٹر",nextCh:"اگلا چیپٹر",quranL:"قرآن",hadeesL:"حدیث",seeProg:"پیش رفت دیکھیں",tbNote:"یہ مواد عام طور پر جماعت میں ہونے والے مذاکروں کے مطابق لکھا گیا ہے۔ احادیث مشہور کتابوں کے حوالے سے اپنے الفاظ میں دی گئی ہیں — کسی عالم یا حلقے کے ذمہ دار سے تصدیق کر لیں۔",
  greetM:"السلام علیکم",appName:"نورِ قرآن",cont:"تلاوت جاری رکھیں",startRead:"تلاوت شروع کریں",quick:"فوری رسائی",
  tSurah:"سورتیں",tPara:"پارے",tNamaz:"نماز",tDua:"دعائیں",duaDay:"آج کی دعا",more:"سب دیکھیں",setLoc:"نماز کا وقت دیکھنے کے لیے شہر منتخب کریں",
  ayat:"آیت",tarjuma:"ترجمہ",off:"بند",para:"پارہ",ruku:"رکوع",of:"میں سے",surah:"سورہ",makki:"مکی",madani:"مدنی",ayatCount:"آیات",
@@ -448,7 +481,7 @@ const URDIG="۰۱۲۳۴۵۶۷۸۹",ARDIG="٠١٢٣٤٥٦٧٨٩";
 
 /* ================= state ================= */
 const KEY="quran_ruku_v1";
-let st={done:{},last:1,khatam:0,fs:18,script:"roman",tarj:"ur",lang:"ro",th:"light",loc:null,asr:"Hanafi",method:"Karachi",hadj:0};
+let st={done:{},last:1,khatam:0,fs:18,script:"roman",tarj:"ur",lang:"ro",th:"light",loc:null,asr:"Hanafi",method:"Karachi",hadj:0,qari:"ar.alafasy",aud:"off"};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s);}catch(e){}
 st.fs=Math.min(30,Math.max(14,+st.fs||18));
 if(st.tarj==="en")st.tarj="ro";
@@ -523,6 +556,7 @@ function setBar(title,sub,opts={}){
   $("#abDisplay").style.display=opts.display?"flex":"none";
 }
 function paint(){
+  if(!reading&&A&&A.on)aStop();
   document.body.classList.toggle("reading",reading);
   $$(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   $$(".scr").forEach(s=>s.classList.remove("on","push"));
@@ -654,15 +688,18 @@ async function renderReader(keepScroll){
     if(tok!==rtok)return;}
   const TX=window[VAR[st.script]],TJ=st.tarj!=="off"?window[VAR[st.tarj]]:null,isAr=st.script==="arabic";
   let h=readerChips()+`<div class="${TJ?"":"solo"}"><div class="card rhead"><div class="meta"><span>${t("para")} ${num(k.juz)} · <span style="font-family:'Amiri Quran'">${PARA_AR[k.juz-1]}</span></span><span>${t("ruku")} ${num(cur)}/${num(TOTAL)}</span></div>
-     <div class="an">${esc(S[2])}</div><h2>${esc(S[0])}</h2><div class="s">${t("surah")} ${num(sNo)} • ${UR()?"":esc(S[1])+" • "}${S[3]?t("madani"):t("makki")} • ${num(S[4])} ${t("ayatCount")}</div>
+     <div class="an">${esc(S[2])}</div><h2>${esc(S[0])}</h2><div class="s">${t("surah")} ${num(sNo)} • ${UR()?"":esc(S[1])+" • "}${S[3]?t("madani"):t("makki")} • ${num(S[4])} ${t("ayatCount")}</div><button class="rlisten" id="rListen">${AIC.play} ${t("listen")}</button>
      ${k.g0===sStart[k.s]&&sNo!==1&&sNo!==9?`<div class="bism"><span class="a">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="r">Bismillahir Rahmanir Raheem</span></div>`:""}</div>
      <div class="colh"><div>${t("tarjuma")}</div><div>${t("ayat")}</div></div>`;
   for(let g=k.g0;g<=k.g1;g++){const a=g-sStart[k.s]+1,sj=SAJDA[sNo+":"+a];
-    h+=`<div class="card ayc"><div class="top"><span class="anum">${sNo}:${a}</span>${sj?`<span class="sajda">${UR()?"سجدہ":"Sajda"}</span>`:""}</div><div class="body">
+    h+=`<div class="card ayc" data-g="${g}"><div class="top"><span class="anum">${sNo}:${a}</span>${sj?`<span class="sajda">${UR()?"سجدہ":"Sajda"}</span>`:""}<button class="aplay-b" data-ag="${g}" aria-label="Play ${sNo}:${a}">${AIC.play}</button></div><div class="body">
       ${TJ?`<div class="tj sel ${st.tarj==="ur"?"ur":"en"}">${esc(TJ[g])}</div>`:""}
       <div class="tx sel ${isAr?"arb":"rom"}">${esc(TX[g])}${isAr?` <span style="color:var(--gold)">﴿${String(a).replace(/\d/g,d=>ARDIG[d])}﴾</span>`:""}</div></div></div>`;}
   h+=`<div class="endnote"><span class="ain">ع</span>${t("ruku")} ${num(k.n)} ${t("of")} ${num(surahRukus[k.s].length)} — ${esc(S[0])}</div></div>`;
   v.innerHTML=h;bindChips(v);
+  $("#rListen").onclick=()=>aStart(k.g0);
+  v.querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>{const g=+b.dataset.ag;if(A.on&&A.g===g){aToggle();return;}aStart(g);});
+  aMark(false);
   if(keepScroll)window.scrollTo(0,y);
   setTimeout(()=>["roman","arabic","ur","ro"].forEach(n=>loadData(n).catch(()=>{})),2500);
 }
@@ -672,7 +709,7 @@ function updateRbar(){
   $("#rPrev").disabled=cur<=1;$("#rNext").disabled=cur>=TOTAL;
   $("#rProg").style.width=(doneCount()/TOTAL*100).toFixed(2)+"%";
 }
-function go(r){cur=Math.min(Math.max(1,r),TOTAL);st.last=cur;save();renderReader();window.scrollTo(0,0);}
+function go(r){aStop();cur=Math.min(Math.max(1,r),TOTAL);st.last=cur;save();renderReader();window.scrollTo(0,0);}
 $("#rPrev").onclick=()=>go(cur-1);$("#rNext").onclick=()=>go(cur+1);
 $("#rMark").onclick=()=>{
   if(st.done[cur]){ask(t("removeQ"),()=>{delete st.done[cur];save();updateRbar();});return;}
@@ -881,11 +918,135 @@ function openSettings(){
    <div class="srow"><span>${t("ayatScript")}</span>${seg("script",[["roman","Roman"],["arabic","عربی",1]])}</div>
    <div class="srow"><span>${t("tarjL")}</span>${seg("tarj",[["ur","اردو",1],["ro","Roman"],["off",t("off")]])}</div>
    <div class="srow"><span>${t("fontSize")}</span><div class="segs"><button id="fsM">A−</button><button id="fsP">A+</button></div></div>
-   <div class="srow"><span>${t("theme")}</span>${seg("th",[["light",t("light")],["dark",t("dark")]])}</div></div>
+   <div class="srow"><span>${t("theme")}</span>${seg("th",[["light",t("light")],["dark",t("dark")]])}</div>
+   <div class="srow"><span>${t("qari")}</span><button class="chipb on" id="qariB">${esc(qName())} ›</button></div>
+   <div class="srow"><span>${t("audTarj")}</span>${seg("aud",[["off",t("off")],["ur","اردو",1]])}</div></div>
+   <p class="note">${t("audNote")}</p>
    <button class="btn pri" id="instB" style="display:none">📲 ${t("install")}</button>
    <div class="sect">${t("about")}</div><p class="note" style="margin-top:0">${t("romanNote")}</p><p class="note">${t("srcNote")}</p>`);
-  bindSheet(openSettings);updateInstall();}
+  bindSheet(openSettings);$("#qariB").onclick=()=>openQari(openSettings);updateInstall();}
 $("#abSettings").onclick=openSettings;
+
+/* ================= TILAWAT (audio) ================= */
+const AIC={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};
+// [edition, roman name, urdu name, islamic.network bitrates, everyayah folder]
+const QARI=[
+ ["ar.alafasy","Mishary Rashid Alafasy","مشاری راشد العفاسی",[128,64],"Alafasy_128kbps"],
+ ["ar.abdulbasitmurattal","Abdul Basit (Murattal)","عبد الباسط عبد الصمد (مرتل)",[192,64],"Abdul_Basit_Murattal_192kbps"],
+ ["ar.husary","Mahmood Khalil Al-Husary","محمود خلیل الحصری",[128,64],"Husary_128kbps"],
+ ["ar.minshawi","Muhammad Siddiq Al-Minshawi","محمد صدیق المنشاوی",[128,64],"Minshawy_Murattal_128kbps"],
+ ["ar.abdurrahmaansudais","Abdur Rahman As-Sudais","عبد الرحمٰن السدیس",[192,64],"Abdurrahmaan_As-Sudais_192kbps"]];
+const qObj=()=>QARI.find(q=>q[0]===st.qari)||QARI[0];
+const qName=()=>{const q=qObj();return UR()?q[2]:q[1];};
+const pad3=n=>String(n).padStart(3,"0");
+function surahOf(g){let s=0;while(s<113&&g>=sStart[s+1])s++;return s;}
+function aSrcs(g,kind){
+  const n=g+1,s=surahOf(g),a=g-sStart[s]+1;
+  if(kind==="ur")return [64,48,32].map(b=>`https://cdn.islamic.network/quran/audio/${b}/ur.khan/${n}.mp3`);
+  const q=qObj();
+  return q[3].map(b=>`https://cdn.islamic.network/quran/audio/${b}/${q[0]}/${n}.mp3`).concat([`https://everyayah.com/data/${q[4]}/${pad3(s+1)}${pad3(a)}.mp3`]);
+}
+var A={on:false,g:-1,end:-1,phase:"ar",rep:false,paused:false,list:[],li:0,tok:0};
+const AU=new Audio();AU.preload="auto";
+let APRE=null;
+function aStart(g){
+  const k=R[cur];
+  A.on=true;A.paused=false;A.end=k.g1;A.tok++;
+  document.body.classList.add("aplay");
+  const s=surahOf(g),first=g===sStart[s];
+  aPlayAyah(g,first&&s!==0&&s!==8?"bism":"ar");
+}
+function aPlayAyah(g,phase){
+  A.g=g;A.phase=phase;
+  const list=phase==="bism"?aSrcs(0,"ar"):aSrcs(g,phase);
+  aPlayList(list);
+  aMark(phase!=="ur");aUI();aMeta();
+  if(phase==="ar"&&g<A.end){try{APRE=new Audio();APRE.preload="auto";APRE.src=aSrcs(g+1,"ar")[0];}catch(e){}}
+}
+function aPlayList(list){
+  const tok=++A.tok;A.list=list;A.li=0;
+  $("#aplayer").classList.add("wait");
+  AU.src=list[0];
+  const p=AU.play();if(p&&p.catch)p.catch(err=>{if(tok!==A.tok)return;if(err&&err.name==="NotAllowedError"){A.paused=true;aUI();}});
+}
+AU.addEventListener("error",()=>{
+  if(!A.on||!A.list.length)return;
+  A.li++;
+  if(A.li<A.list.length){AU.src=A.list[A.li];AU.play().catch(()=>{});return;}
+  if(A.phase==="ur"||A.phase==="bism"){aAfter();return;}   // tarjuma/bismillah na mile to tilawat jaari rakho
+  toast(t("audErr"));aStop();
+});
+AU.addEventListener("playing",()=>{$("#aplayer").classList.remove("wait");A.paused=false;aUI();});
+AU.addEventListener("waiting",()=>$("#aplayer").classList.add("wait"));
+AU.addEventListener("pause",()=>{if(A.on&&!AU.ended){A.paused=true;aUI();}});
+AU.addEventListener("ended",()=>{if(A.on)aAfter();});
+function aAfter(){
+  const g=A.g;
+  if(A.phase==="bism"){aPlayAyah(g,"ar");return;}
+  if(A.phase==="ar"&&st.aud==="ur"){aPlayAyah(g,"ur");return;}
+  if(A.rep){aPlayAyah(g,"ar");return;}
+  if(g<A.end){aPlayAyah(g+1,"ar");return;}
+  toast(t("rukuHeard"));aStop();
+}
+function aStop(){
+  if(!A.on)return;
+  A.on=false;A.tok++;A.list=[];
+  try{AU.pause();AU.removeAttribute("src");AU.load();}catch(e){}
+  APRE=null;
+  document.body.classList.remove("aplay");
+  aMark(false);
+  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState="none";}catch(e){}}
+}
+function aToggle(){
+  if(!A.on)return;
+  if(AU.paused){AU.play().catch(()=>{});A.paused=false;}else{AU.pause();A.paused=true;}
+  aUI();
+}
+function aJump(d){
+  if(!A.on)return;const k=R[cur],g=Math.min(k.g1,Math.max(k.g0,A.g+d));
+  A.end=k.g1;aPlayAyah(g,"ar");
+}
+function aMark(scroll){
+  $$("#s-reader .ayc.playing").forEach(e=>e.classList.remove("playing"));
+  $$("#s-reader .aplay-b").forEach(b=>b.innerHTML=AIC.play);
+  if(!A.on)return;
+  const c=$(`#s-reader .ayc[data-g="${A.g}"]`);if(!c)return;
+  c.classList.add("playing");
+  const b=c.querySelector(".aplay-b");if(b)b.innerHTML=A.paused?AIC.play:AIC.pause;
+  if(scroll){const r=c.getBoundingClientRect(),vh=window.innerHeight;
+    if(r.top<80||r.bottom>vh-170)window.scrollTo({top:window.scrollY+r.top-110,behavior:"smooth"});}
+}
+function aUI(){
+  if(!A.on)return;
+  const s=surahOf(A.g),a=A.g-sStart[s]+1;
+  $("#apPlay").innerHTML=A.paused?AIC.play:AIC.pause;
+  const ph=A.phase==="bism"?"Bismillah":A.phase==="ur"?(UR()?"اردو ترجمہ":"Urdu tarjuma"):qName();
+  $("#apInfo").innerHTML=`<b>${esc(SUR[s][0])} ${num(s+1)}:${num(a)}</b><small>${esc(ph)}</small>`;
+  $("#apRep").classList.toggle("on",A.rep);
+  const b=$(`#s-reader .ayc[data-g="${A.g}"] .aplay-b`);if(b)b.innerHTML=A.paused?AIC.play:AIC.pause;
+  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState=A.paused?"paused":"playing";}catch(e){}}
+}
+function aMeta(){
+  if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;
+  const s=surahOf(A.g),a=A.g-sStart[s]+1;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`${SUR[s][0]} ${s+1}:${a}`,artist:qObj()[1],album:"Noor-e-Quran",artwork:[{src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}]});}catch(e){}
+}
+if("mediaSession" in navigator){
+  const ms=navigator.mediaSession,set=(a,f)=>{try{ms.setActionHandler(a,f);}catch(e){}};
+  set("play",()=>{if(A.on&&AU.paused)aToggle();});set("pause",()=>{if(A.on&&!AU.paused)aToggle();});
+  set("previoustrack",()=>aJump(-1));set("nexttrack",()=>aJump(1));set("stop",aStop);
+}
+$("#apPlay").onclick=aToggle;$("#apPrev").onclick=()=>aJump(-1);$("#apNext").onclick=()=>aJump(1);$("#apX").onclick=aStop;
+$("#apRep").onclick=()=>{A.rep=!A.rep;toast(A.rep?t("repeatOn"):t("repeatOff"));aUI();};
+$("#apInfo").onclick=()=>openQari(null);
+function openQari(back){
+  openSheet(`<h4>${t("qari")}</h4><div class="card qlist">${QARI.map(q=>`<button data-q="${q[0]}" class="${q[0]===qObj()[0]?"on":""}"><span>${esc(UR()?q[2]:q[1])}</span>${q[0]===qObj()[0]?ICON.check:""}</button>`).join("")}</div>
+   <div class="card setlist"><div class="srow"><span>${t("audTarj")}</span>${seg("aud",[["off",t("off")],["ur","اردو",1]])}</div></div><p class="note">${t("audNote")}</p>`);
+  $$("#sheet [data-q]").forEach(b=>b.onclick=()=>{st.qari=b.dataset.q;save();
+    if(A.on){const g=A.g;aPlayAyah(g,"ar");}
+    if(back)back();else closeAll();});
+  $$("#sheet [data-k]").forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.val;save();openQari(back);});
+}
 
 /* ================= PWA ================= */
 let deferredPrompt=null;
