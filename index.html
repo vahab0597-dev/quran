@@ -200,8 +200,8 @@ html[lang="ur"] .dday h3{font-family:"Noto Nastaliq Urdu",serif;font-weight:600;
 .ayc.playing .aplay-b{background:var(--pri);color:#fff}
 .rlisten{margin:12px auto 0;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;background:var(--pri);color:#fff;font-size:13.5px;font-weight:600}
 .rlisten svg{width:14px;height:14px;fill:currentColor;stroke:none}
-.aplayer{position:fixed;left:0;right:0;bottom:calc(76px + var(--bot));z-index:30;padding:0 10px;transform:translateY(160%);transition:transform .25s;pointer-events:none}
-body.reading.aplay .aplayer{transform:none;pointer-events:auto}
+.aplayer{position:fixed;left:0;right:0;bottom:calc(76px + var(--bot));z-index:30;padding:0 10px;display:none}
+body.reading.aplay .aplayer{display:block}
 body.aplay #s-reader{padding-bottom:84px}
 body.reading.aplay .toast{bottom:calc(160px + var(--bot))}
 .aplayer .in{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.14)}
@@ -391,7 +391,7 @@ html[lang="ur"] .tb-q .k{text-transform:none;letter-spacing:0;font-size:12px}
 
 <div class="aplayer" id="aplayer"><div class="in">
   <button id="apPrev" aria-label="Previous ayat"><svg class="i" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16z"/><path d="M5 19V5"/></svg></button>
-  <button id="apPlay" class="big" aria-label="Play/Pause"></button>
+  <button id="apPlay" class="big" aria-label="Play/Pause"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
   <button id="apNext" aria-label="Next ayat"><svg class="i" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
   <div class="ainfo" id="apInfo"></div>
   <button id="apRep" class="rep" aria-label="Repeat"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
