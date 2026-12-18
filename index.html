@@ -183,6 +183,16 @@ html[lang="ur"] .dday h3{font-family:"Noto Nastaliq Urdu",serif;font-weight:600;
 .colh{display:grid;grid-template-columns:1fr 1fr;direction:ltr;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;padding:0 12px 6px}
 .colh div:last-child{text-align:right}
 .solo .colh{display:none}
+.ayc .body.b3{grid-template-columns:1.1fr 1fr 1fr}
+.solo .ayc .body.b3{grid-template-columns:1fr 1fr}
+.ayc .body.b3>div{padding:9px 7px;overflow-wrap:break-word}
+.b3 .tx.rom{font-size:calc(var(--fs) - 3.5px);line-height:1.55;border-right:1px solid var(--line);overflow-wrap:break-word}
+.b3 .tx.arb{font-size:calc(var(--fs) + 3px);line-height:2.05;text-align:right;overflow-wrap:normal;word-break:normal}
+.b3 .tj.ur{font-size:calc(var(--fs) - 4px);line-height:2.15}
+.b3 .tj.en{font-size:calc(var(--fs) - 4px);line-height:1.5}
+.colh.c3{grid-template-columns:1.1fr 1fr 1fr}
+.colh.c3 div:nth-child(2){text-align:left}
+.solo .colh.c3{display:grid;grid-template-columns:0 1fr 1fr}
 .aplay-b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;background:var(--pri-soft);color:var(--pri)}
 .aplay-b svg{width:14px;height:14px;fill:currentColor;stroke:none}
 .ayc.playing{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-soft)}
@@ -422,7 +432,7 @@ const ICON={
 
 /* ================= i18n ================= */
 const T={
-ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Progress",navTabligh:"Ilm-e-Deen",listen:"Ruku suno",qari:"Qari",audTarj:"Tarjuma ki aawaz",audErr:"Audio nahi chal saka — internet check karein",rukuHeard:"Ruku mukammal hua",audNote:"Tilawat internet se chalti hai (cdn.islamic.network / everyayah.com). Urdu tarjuma ki aawaz Shamshad Ali Khan ki hai — yeh screen par likhe tarjume (Jalandhry/Maududi) se lafz-ba-lafz alag ho sakti hai.",repeatOn:"Ek ayat baar baar",repeatOff:"Repeat band",loading:"Load ho raha hai…",tSunnat:"Sunnatein",tProg:"Progress",tbTitle:"Ilm-e-Deen",tbIntro:"Muzakare (chhe sifaat, gasht, maghrib ki baat, jamaat ke usool) tafseeli bayan ke saath, Ambiya ke waqiyat, Seerat-un-Nabi ﷺ, Sahaba ke waqiyat, deen ke faraiz, wuzu aur sunnatein.",readTime:"Padhne ka waqt",bayanTab:"Tafseeli Bayan",khulasaTab:"Khulasa",bayanTag:"Tafseeli bayan + khulasa",bayanNote:"Yeh bayan padh kar sunane aur seekhne ke liye likha gaya hai. Ahadees aur waqiyat ke hawale saath diye gaye hain; bayan karne se pehle kisi aalim ya zimmedar saathi se tasdeeq kar lein.",chapters:"chapter",prevCh:"Pichhla chapter",nextCh:"Agla chapter",quranL:"Quran",hadeesL:"Hadees",seeProg:"Progress dekhein",tbNote:"Yeh mawaad aam taur par jamaat mein hone wale muzakaron ke mutabiq likha gaya hai. Ahadees mashhoor kitabon ke hawale se apne alfaaz mein di gayi hain — kisi aalim ya halqe ke zimmedar se tasdeeq kar lein.",
+ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Progress",navTabligh:"Ilm-e-Deen",listen:"Ruku suno",lay3:"3 column",lay2:"2 column",qari:"Qari",audTarj:"Tarjuma ki aawaz",audErr:"Audio nahi chal saka — internet check karein",rukuHeard:"Ruku mukammal hua",audNote:"Tilawat internet se chalti hai (cdn.islamic.network / everyayah.com). Urdu tarjuma ki aawaz Shamshad Ali Khan ki hai — yeh screen par likhe tarjume (Jalandhry/Maududi) se lafz-ba-lafz alag ho sakti hai.",repeatOn:"Ek ayat baar baar",repeatOff:"Repeat band",loading:"Load ho raha hai…",tSunnat:"Sunnatein",tProg:"Progress",tbTitle:"Ilm-e-Deen",tbIntro:"Muzakare (chhe sifaat, gasht, maghrib ki baat, jamaat ke usool) tafseeli bayan ke saath, Ambiya ke waqiyat, Seerat-un-Nabi ﷺ, Sahaba ke waqiyat, deen ke faraiz, wuzu aur sunnatein.",readTime:"Padhne ka waqt",bayanTab:"Tafseeli Bayan",khulasaTab:"Khulasa",bayanTag:"Tafseeli bayan + khulasa",bayanNote:"Yeh bayan padh kar sunane aur seekhne ke liye likha gaya hai. Ahadees aur waqiyat ke hawale saath diye gaye hain; bayan karne se pehle kisi aalim ya zimmedar saathi se tasdeeq kar lein.",chapters:"chapter",prevCh:"Pichhla chapter",nextCh:"Agla chapter",quranL:"Quran",hadeesL:"Hadees",seeProg:"Progress dekhein",tbNote:"Yeh mawaad aam taur par jamaat mein hone wale muzakaron ke mutabiq likha gaya hai. Ahadees mashhoor kitabon ke hawale se apne alfaaz mein di gayi hain — kisi aalim ya halqe ke zimmedar se tasdeeq kar lein.",
  greetM:"Assalamu Alaikum",appName:"Noor-e-Quran",cont:"Padhna jaari rakhein",startRead:"Padhna shuru karein",quick:"Jaldi pahunchein",
  tSurah:"Surah",tPara:"Para",tNamaz:"Namaz",tDua:"Duaein",duaDay:"Aaj ki dua",more:"Sab dekhein",setLoc:"Namaz ka time dekhne ke liye shehar chunein",
  ayat:"Ayat",tarjuma:"Tarjuma",off:"Band",para:"Para",ruku:"Ruku",of:"mein se",surah:"Surah",makki:"Makki",madani:"Madani",ayatCount:"ayat",
@@ -448,7 +458,7 @@ ro:{navHome:"Home",navQuran:"Quran",navNamaz:"Namaz",navDua:"Duaein",navProg:"Pr
  hijriM:["Muharram","Safar","Rabi-ul-Awwal","Rabi-us-Sani","Jamadi-ul-Awwal","Jamadi-us-Sani","Rajab","Shaban","Ramzan","Shawwal","Zil-Qadah","Zil-Hijjah"],
  methods:{Karachi:"Karachi (Hind/Pak)",MuslimWorldLeague:"Muslim World League",UmmAlQura:"Umm al-Qura (Makkah)",Dubai:"Dubai",Qatar:"Qatar",Kuwait:"Kuwait",NorthAmerica:"ISNA",Egyptian:"Egypt"}
 },
-ur:{navHome:"ہوم",navQuran:"قرآن",navNamaz:"نماز",navDua:"دعائیں",navProg:"پیش رفت",navTabligh:"علمِ دین",listen:"رکوع سنیں",qari:"قاری",audTarj:"ترجمے کی آواز",audErr:"آڈیو نہیں چل سکا — انٹرنیٹ چیک کریں",rukuHeard:"رکوع مکمل ہوا",audNote:"تلاوت انٹرنیٹ سے چلتی ہے (cdn.islamic.network / everyayah.com)۔ اردو ترجمے کی آواز شمشاد علی خان کی ہے — یہ اسکرین پر لکھے ترجمے (جالندھری/مودودی) سے لفظ بہ لفظ الگ ہو سکتی ہے۔",repeatOn:"ایک آیت بار بار",repeatOff:"ریپیٹ بند",loading:"لوڈ ہو رہا ہے…",tSunnat:"سنتیں",tProg:"پیش رفت",tbTitle:"علمِ دین",tbIntro:"مذاکرے (چھ صفات، گشت، مغرب کی بات، جماعت کے اصول) تفصیلی بیان کے ساتھ، انبیاء کے واقعات، سیرت النبی ﷺ، صحابہ کے واقعات، دین کے فرائض، وضو اور سنتیں۔",readTime:"پڑھنے کا وقت",bayanTab:"تفصیلی بیان",khulasaTab:"خلاصہ",bayanTag:"تفصیلی بیان + خلاصہ",bayanNote:"یہ بیان پڑھ کر سنانے اور سیکھنے کے لیے لکھا گیا ہے۔ احادیث اور واقعات کے حوالے ساتھ دیے گئے ہیں؛ بیان کرنے سے پہلے کسی عالم یا ذمہ دار ساتھی سے تصدیق کر لیں۔",chapters:"چیپٹر",prevCh:"پچھلا چیپٹر",nextCh:"اگلا چیپٹر",quranL:"قرآن",hadeesL:"حدیث",seeProg:"پیش رفت دیکھیں",tbNote:"یہ مواد عام طور پر جماعت میں ہونے والے مذاکروں کے مطابق لکھا گیا ہے۔ احادیث مشہور کتابوں کے حوالے سے اپنے الفاظ میں دی گئی ہیں — کسی عالم یا حلقے کے ذمہ دار سے تصدیق کر لیں۔",
+ur:{navHome:"ہوم",navQuran:"قرآن",navNamaz:"نماز",navDua:"دعائیں",navProg:"پیش رفت",navTabligh:"علمِ دین",listen:"رکوع سنیں",lay3:"۳ کالم",lay2:"۲ کالم",qari:"قاری",audTarj:"ترجمے کی آواز",audErr:"آڈیو نہیں چل سکا — انٹرنیٹ چیک کریں",rukuHeard:"رکوع مکمل ہوا",audNote:"تلاوت انٹرنیٹ سے چلتی ہے (cdn.islamic.network / everyayah.com)۔ اردو ترجمے کی آواز شمشاد علی خان کی ہے — یہ اسکرین پر لکھے ترجمے (جالندھری/مودودی) سے لفظ بہ لفظ الگ ہو سکتی ہے۔",repeatOn:"ایک آیت بار بار",repeatOff:"ریپیٹ بند",loading:"لوڈ ہو رہا ہے…",tSunnat:"سنتیں",tProg:"پیش رفت",tbTitle:"علمِ دین",tbIntro:"مذاکرے (چھ صفات، گشت، مغرب کی بات، جماعت کے اصول) تفصیلی بیان کے ساتھ، انبیاء کے واقعات، سیرت النبی ﷺ، صحابہ کے واقعات، دین کے فرائض، وضو اور سنتیں۔",readTime:"پڑھنے کا وقت",bayanTab:"تفصیلی بیان",khulasaTab:"خلاصہ",bayanTag:"تفصیلی بیان + خلاصہ",bayanNote:"یہ بیان پڑھ کر سنانے اور سیکھنے کے لیے لکھا گیا ہے۔ احادیث اور واقعات کے حوالے ساتھ دیے گئے ہیں؛ بیان کرنے سے پہلے کسی عالم یا ذمہ دار ساتھی سے تصدیق کر لیں۔",chapters:"چیپٹر",prevCh:"پچھلا چیپٹر",nextCh:"اگلا چیپٹر",quranL:"قرآن",hadeesL:"حدیث",seeProg:"پیش رفت دیکھیں",tbNote:"یہ مواد عام طور پر جماعت میں ہونے والے مذاکروں کے مطابق لکھا گیا ہے۔ احادیث مشہور کتابوں کے حوالے سے اپنے الفاظ میں دی گئی ہیں — کسی عالم یا حلقے کے ذمہ دار سے تصدیق کر لیں۔",
  greetM:"السلام علیکم",appName:"نورِ قرآن",cont:"تلاوت جاری رکھیں",startRead:"تلاوت شروع کریں",quick:"فوری رسائی",
  tSurah:"سورتیں",tPara:"پارے",tNamaz:"نماز",tDua:"دعائیں",duaDay:"آج کی دعا",more:"سب دیکھیں",setLoc:"نماز کا وقت دیکھنے کے لیے شہر منتخب کریں",
  ayat:"آیت",tarjuma:"ترجمہ",off:"بند",para:"پارہ",ruku:"رکوع",of:"میں سے",surah:"سورہ",makki:"مکی",madani:"مدنی",ayatCount:"آیات",
@@ -481,7 +491,7 @@ const URDIG="۰۱۲۳۴۵۶۷۸۹",ARDIG="٠١٢٣٤٥٦٧٨٩";
 
 /* ================= state ================= */
 const KEY="quran_ruku_v1";
-let st={done:{},last:1,khatam:0,fs:18,script:"roman",tarj:"ur",lang:"ro",th:"light",loc:null,asr:"Hanafi",method:"Karachi",hadj:0,qari:"ar.alafasy",aud:"off"};
+let st={done:{},last:1,khatam:0,fs:18,script:"roman",tarj:"ur",lang:"ro",th:"light",loc:null,asr:"Hanafi",method:"Karachi",hadj:0,qari:"ar.alafasy",aud:"off",lay:"3"};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s);}catch(e){}
 st.fs=Math.min(30,Math.max(14,+st.fs||18));
 if(st.tarj==="en")st.tarj="ro";
@@ -671,30 +681,32 @@ function fillList(){
 let rtok=0;
 function readerChips(){
   return `<div class="qbar">
-    <span class="qlab">${t("ayat")}</span><button class="chipb ${st.script==="roman"?"on":""}" data-sc="roman">Roman</button><button class="chipb nk ${st.script==="arabic"?"on":""}" data-sc="arabic">عربی</button>
+    <button class="chipb ${st.lay==="3"?"on":""}" data-ly="3">${t("lay3")}</button><button class="chipb ${st.lay!=="3"?"on":""}" data-ly="2">${t("lay2")}</button><span class="qsep"></span>
+    ${st.lay==="3"?"":`<span class="qlab">${t("ayat")}</span><button class="chipb ${st.script==="roman"?"on":""}" data-sc="roman">Roman</button><button class="chipb nk ${st.script==="arabic"?"on":""}" data-sc="arabic">عربی</button>`}
     <span class="qsep"></span>
     <span class="qlab">${t("tarjuma")}</span><button class="chipb nk ${st.tarj==="ur"?"on":""}" data-tj="ur">اردو</button><button class="chipb ${st.tarj==="ro"?"on":""}" data-tj="ro">Roman</button><button class="chipb ${st.tarj==="off"?"on":""}" data-tj="off">${t("off")}</button></div>`;}
 function bindChips(root){
   root.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{st.script=b.dataset.sc;save();renderReader(true);});
-  root.querySelectorAll("[data-tj]").forEach(b=>b.onclick=()=>{st.tarj=b.dataset.tj;save();renderReader(true);});}
+  root.querySelectorAll("[data-tj]").forEach(b=>b.onclick=()=>{st.tarj=b.dataset.tj;save();renderReader(true);});
+  root.querySelectorAll("[data-ly]").forEach(b=>b.onclick=()=>{st.lay=b.dataset.ly;save();renderReader(true);});}
 async function renderReader(keepScroll){
   clearInterval(tick);
   const tok=++rtok,k=R[cur],S=SUR[k.s],sNo=k.s+1,y=window.scrollY;
   setBar(esc(S[0]),`${t("para")} ${num(k.juz)} • ${t("ruku")} ${num(k.n)}/${num(surahRukus[k.s].length)}`,{back:1,display:1,tap:openRukuJump});
   updateRbar();
-  const v=$("#s-reader"),need=[st.script];if(st.tarj!=="off")need.push(st.tarj);
+  const v=$("#s-reader"),L3=st.lay==="3",need=L3?["roman","arabic"]:[st.script];if(st.tarj!=="off")need.push(st.tarj);
   if(need.some(n=>!window[VAR[n]])){v.innerHTML=readerChips()+`<div class="empty">${t("loading")}</div>`;bindChips(v);
     try{await Promise.all(need.map(loadData));}catch(e){if(tok===rtok){v.innerHTML=readerChips()+`<div class="empty">⚠︎ Internet check karke dobara kholein.</div>`;bindChips(v);}return;}
     if(tok!==rtok)return;}
-  const TX=window[VAR[st.script]],TJ=st.tarj!=="off"?window[VAR[st.tarj]]:null,isAr=st.script==="arabic";
+  const TX=window[VAR[L3?"roman":st.script]],TA=L3?window.QARABIC:null,TJ=st.tarj!=="off"?window[VAR[st.tarj]]:null,isAr=!L3&&st.script==="arabic";
   let h=readerChips()+`<div class="${TJ?"":"solo"}"><div class="card rhead"><div class="meta"><span>${t("para")} ${num(k.juz)} · <span style="font-family:'Amiri Quran'">${PARA_AR[k.juz-1]}</span></span><span>${t("ruku")} ${num(cur)}/${num(TOTAL)}</span></div>
      <div class="an">${esc(S[2])}</div><h2>${esc(S[0])}</h2><div class="s">${t("surah")} ${num(sNo)} • ${UR()?"":esc(S[1])+" • "}${S[3]?t("madani"):t("makki")} • ${num(S[4])} ${t("ayatCount")}</div><button class="rlisten" id="rListen">${AIC.play} ${t("listen")}</button>
-     ${k.g0===sStart[k.s]&&sNo!==1&&sNo!==9?`<div class="bism"><span class="a">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="r">Bismillahir Rahmanir Raheem</span></div>`:""}</div>
-     <div class="colh"><div>${t("tarjuma")}</div><div>${t("ayat")}</div></div>`;
+     ${k.g0===sStart[k.s]&&sNo!==1&&sNo!==9?`<div class="bism"><span class="a">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="r">Bismillaahir-Rahmaanir-Rahiim</span></div>`:""}</div>
+     ${L3?`<div class="colh c3"><div>${TJ?t("tarjuma"):""}</div><div>Roman</div><div>عربی</div></div>`:`<div class="colh"><div>${t("tarjuma")}</div><div>${t("ayat")}</div></div>`}`;
   for(let g=k.g0;g<=k.g1;g++){const a=g-sStart[k.s]+1,sj=SAJDA[sNo+":"+a];
-    h+=`<div class="card ayc" data-g="${g}"><div class="top"><span class="anum">${sNo}:${a}</span>${sj?`<span class="sajda">${UR()?"سجدہ":"Sajda"}</span>`:""}<button class="aplay-b" data-ag="${g}" aria-label="Play ${sNo}:${a}">${AIC.play}</button></div><div class="body">
+    h+=`<div class="card ayc" data-g="${g}"><div class="top"><span class="anum">${sNo}:${a}</span>${sj?`<span class="sajda">${UR()?"سجدہ":"Sajda"}</span>`:""}<button class="aplay-b" data-ag="${g}" aria-label="Play ${sNo}:${a}">${AIC.play}</button></div><div class="body${L3?" b3":""}">
       ${TJ?`<div class="tj sel ${st.tarj==="ur"?"ur":"en"}">${esc(TJ[g])}</div>`:""}
-      <div class="tx sel ${isAr?"arb":"rom"}">${esc(TX[g])}${isAr?` <span style="color:var(--gold)">﴿${String(a).replace(/\d/g,d=>ARDIG[d])}﴾</span>`:""}</div></div></div>`;}
+      <div class="tx sel ${isAr?"arb":"rom"}">${esc(TX[g])}${isAr?` <span style="color:var(--gold)">﴿${String(a).replace(/\d/g,d=>ARDIG[d])}﴾</span>`:""}</div>${L3?`<div class="tx sel arb">${esc(TA[g])} <span style="color:var(--gold)">﴿${String(a).replace(/\d/g,d=>ARDIG[d])}﴾</span></div>`:""}</div></div>`;}
   h+=`<div class="endnote"><span class="ain">ع</span>${t("ruku")} ${num(k.n)} ${t("of")} ${num(surahRukus[k.s].length)} — ${esc(S[0])}</div></div>`;
   v.innerHTML=h;bindChips(v);
   $("#rListen").onclick=()=>aStart(k.g0);
@@ -907,6 +919,7 @@ function bindSheet(reopen){
 }
 function openDisplay(){
   openSheet(`<h4>${t("display")}</h4><div class="card setlist">
+   <div class="srow"><span>Layout</span>${seg("lay",[["3",t("lay3")],["2",t("lay2")]])}</div>
    <div class="srow"><span>${t("ayatScript")}</span>${seg("script",[["roman","Roman"],["arabic","عربی",1]])}</div>
    <div class="srow"><span>${t("tarjL")}</span>${seg("tarj",[["ur","اردو",1],["ro","Roman"],["off",t("off")]])}</div>
    <div class="srow"><span>${t("fontSize")}</span><div class="segs"><button id="fsM">A−</button><button id="fsP">A+</button></div></div>

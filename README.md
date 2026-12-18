@@ -5,7 +5,8 @@ Quran Sharif app (PWA) — Roman English aur Arabic ayat, Urdu aur Roman Urdu ta
 Live: https://vahab0597-dev.github.io/quran/
 
 ## Sources
-- Quran text (Uthmani) & Roman transliteration: Tanzil.net (via `quran-json`)
+- Quran text (Uthmani): Tanzil.net (via `quran-json`)
+- Roman transliteration: Indo-Pak style (z/s, aa/ii/uu, ' for ain/hamza), generated from the Uthmani text by `tools/translit.js` (run with Node)
 - Urdu tarjuma: Fateh Muhammad Jalandhry (Tanzil, via fawazahmed0/quran-api)
 - Roman Urdu tarjuma: Maulana Abul A'la Maududi (quranromanurdu.com, via fawazahmed0/quran-api; English glosses in brackets removed)
 - Ruku/Para data: `quran-meta` (Indo-Pak, 556 ruku)
